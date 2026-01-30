@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hackathon Project</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+}
+
+header {
+  background: #2563eb;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+main {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+input {
+  padding: 10px;
+  width: 70%;
+}
+
+button {
+  padding: 10px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #e5e7eb;
+  margin: 8px 0;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 5px;
+}
+
+li button {
+  background: #dc2626;
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background: #e5e7eb;
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hackathon Project</h1>
+    <p>Solving real-world problems digitally</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Add Data</h2>
+      <input type="text" id="inputData" placeholder="Enter details">
+      <button onclick="addData()">Add</button>
+      <p id="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Stored Records</h2>
+      <ul id="dataList"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Hackathon Project</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+
+
+<script>
+   let records = JSON.parse(localStorage.getItem("records")) || [];
+
+function addData() {
+  const input = document.getElementById("inputData").value;
+  const msg = document.getElementById("message");
+
+  if (input === "") {
+    msg.innerText = "Please enter some data";
+    msg.style.color = "red";
+    return;
+  }
+
+  records.push(input);
+  localStorage.setItem("records", JSON.stringify(records));
+
+  document.getElementById("inputData").value = "";
+  msg.innerText = "Data added successfully";
+  msg.style.color = "green";
+
+  renderList();
+}
+
+function renderList() {
+  const list = document.getElementById("dataList");
+  list.innerHTML = "";
+
+  records.forEach((item, index) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+      ${item}
+      <button onclick="deleteData(${index})">Delete</button>
+    `;
+    list.appendChild(li);
+  });
+}
+
+function deleteData(index) {
+  records.splice(index, 1);
+  localStorage.setItem("records", JSON.stringify(records));
+  renderList();
+}
+
+renderList();
+
+
+
+</script>
+</body>
+
+</html>
